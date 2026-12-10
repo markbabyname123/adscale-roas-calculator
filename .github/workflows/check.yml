@@ -1,0 +1,24 @@
+name: Build and check
+# Rebuilds the static site and checks it on every push. Deploys to Cloudflare Pages run from
+# markbabyname123/civic-sites (adscale-deploy.yml), which holds the Cloudflare token, so this repo needs no secrets.
+on:
+  push: { branches: [main] }
+  workflow_dispatch: {}
+permissions: { contents: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: "22" }
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - name: Build and verify
+        run: |
+          python build.py
+          for f in site/assets/*.js; do node --check "$f"; done
+          node -e 'const c=require("./site/assets/calc.js");const r=c.compute({spend:5000,cpc:2,cvr:4,aov:200,margin:50,ltv:1,fee:0,profit:10});if(Math.round(r.netProfit)!==5000||r.roas!==4||r.beRoas!==2)process.exit(1);console.log("math ok")'
+          test -s site/sitemap.xml && test -s site/robots.txt && ls site/benchmarks
+          git diff --exit-code -- site || { echo "::error::site/ is out of date, run python build.py"; exit 1; }

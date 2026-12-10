@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROAS, CAC &amp; Ad-Spend Profit Calculator: Break-Even ROAS and LTV:CAC | AdScale</title>
+<meta name="description" content="Free ROAS calculator to project revenue, net ad profit, break-even and target ROAS, CAC, and LTV:CAC from your ad spend, CPC, conversion rate, and margin.">
+<link rel="canonical" href="https://adscale-roas-calculator.pages.dev/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0f1b2d">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AdScale">
+<meta property="og:title" content="ROAS, CAC &amp; Ad-Spend Profit Calculator: Break-Even ROAS and LTV:CAC | AdScale">
+<meta property="og:description" content="Free ROAS calculator to project revenue, net ad profit, break-even and target ROAS, CAC, and LTV:CAC from your ad spend, CPC, conversion rate, and margin.">
+<meta property="og:url" content="https://adscale-roas-calculator.pages.dev/">
+<meta property="og:image" content="https://adscale-roas-calculator.pages.dev/og-image.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ROAS, CAC &amp; Ad-Spend Profit Calculator: Break-Even ROAS and LTV:CAC | AdScale">
+<meta name="twitter:description" content="Free ROAS calculator to project revenue, net ad profit, break-even and target ROAS, CAC, and LTV:CAC from your ad spend, CPC, conversion rate, and margin.">
+<meta name="twitter:image" content="https://adscale-roas-calculator.pages.dev/og-image.svg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/styles.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "@id": "https://adscale-roas-calculator.pages.dev/#app",
+   "name": "ROAS, CAC & Ad-Spend Profit Calculator: Break-Even ROAS and LTV:CAC",
+   "url": "https://adscale-roas-calculator.pages.dev/",
+   "description": "Free ROAS calculator to project revenue, net ad profit, break-even and target ROAS, CAC, and LTV:CAC from your ad spend, CPC, conversion rate, and margin.",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Any (web browser)",
+   "browserRequirements": "Requires JavaScript",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "featureList": [
+    "Projected revenue and net ad profit",
+    "Projected, break-even, and target ROAS",
+    "CAC and LTV:CAC ratio",
+    "Conversion rate, CPC, and budget sensitivity analysis",
+    "CSV export and shareable forecast links"
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://adscale-roas-calculator.pages.dev/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is a good ROAS?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A good ROAS is any ROAS above your break-even ROAS, which depends on your gross margin. A business with a 70% margin breaks even near 1.4x, while a business with a 25% margin needs 4.0x. Compare your projected ROAS with the break-even and target ROAS shown in the results panel instead of using a single industry rule of thumb."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I calculate break-even ROAS?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Divide 1 by your gross margin as a decimal. If you also pay fixed agency, creative, or software fees, use (ad spend + fixed fees) / (ad spend x gross margin). For example, $5,000 in ad spend, $500 in fees, and a 60% margin give a break-even ROAS of 5,500 / 3,000 = 1.83x."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How is CAC different from cost per lead?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Cost per lead divides spend by the number of leads. CAC divides spend by the number of paying customers. If only one in five leads becomes a customer, CAC is five times the cost per lead. Enter the click-to-customer conversion rate to get CAC directly."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the difference between ROAS and MER?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ROAS usually measures revenue attributed to a specific ad or campaign against that campaign's spend. MER, the marketing efficiency ratio, measures total revenue against total marketing spend across all channels. MER is useful when attribution is messy, for example after privacy changes on mobile."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does the LTV multiplier do?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The LTV multiplier converts first-order value into lifetime value. A multiplier of 1 means customers buy once. A multiplier of 2 means the average customer spends twice their first order over their lifetime. Revenue, ROAS, and LTV:CAC in the results use the lifetime value."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are the industry presets real benchmarks?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The presets are illustrative starting baselines with rounded example values, included so you can see how the calculator behaves for different business models. Replace every field with figures from your own ad account, store, or CRM for a forecast you can rely on."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I share a forecast with my team?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The Copy shareable link button creates a URL that stores your current inputs in the query string. Anyone who opens it sees the same forecast, and the Download CSV button exports inputs, results, and all sensitivity scenarios."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is this calculator free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. It runs entirely in your browser, needs no account, and does not send your inputs to a server."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#calculator">Skip to calculator</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 17l5-6 4 3 7-9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 5h5v5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>AdScale</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#calculator">Calculator</a>
+      <a href="#sensitivity">Sensitivity</a>
+      <a href="#formulas">Formulas</a>
+      <a href="#faq">FAQ</a>
+      <a href="#industries">Industries</a>
+    </nav>
+  </div>
+</header>
+<section class="hero">
+  <div class="wrap">
+    
+    <span class="eyebrow">Free ROAS, CAC &amp; ad-spend profit calculator</span>
+    <h1>See the real profit behind your ad spend</h1>
+    <p>Enter your monthly budget, cost per click, conversion rate, order value, and margin. AdScale instantly projects revenue, net profit after product costs and fees, ROAS, break-even ROAS, CAC, and LTV:CAC, then shows how each result shifts as conversion rate, CPC, or budget changes.</p>
+  </div>
+</section>
+<main class="wrap" id="calculator">
+  <div class="calc">
+    <form class="card" id="calcForm" novalidate aria-labelledby="inputsTitle">
+      <h2 id="inputsTitle">Campaign inputs</h2>
+      <p class="sub">Everything recalculates as you type.</p>
+      <div class="field">
+        <label for="in_industry"><span>Industry baseline</span><span class="hint">illustrative</span></label>
+        <select id="in_industry" name="industry">
+          <option value="custom">Custom (no baseline)</option><option value="ecommerce" selected>E-Commerce &amp; DTC</option><option value="realestate">Real Estate &amp; Mortgage</option><option value="legal">Legal Services</option><option value="saas">B2B SaaS &amp; Tech</option><option value="finance">Finance &amp; Insurance</option><option value="local">Local Home Services</option><option value="healthcare">Healthcare &amp; Dental</option><option value="education">Education &amp; Courses</option>
+        </select>
+      </div>
+      <p class="preset-note" id="presetNote">E-Commerce &amp; DTC baseline loaded. These are illustrative starting values; overwrite them with your own ad account metrics.</p>
+      <fieldset>
+        <legend>Traffic and spend</legend>
+        <div class="field">
+        <label for="in_spend"><span>Monthly ad spend ($)</span><span class="hint">media only</span></label>
+        <input type="number" id="in_spend" name="spend" value="6000" min="0" step="100" inputmode="decimal">
+      </div>
+        <div class="two">
+          <div class="field">
+        <label for="in_cpc"><span>Cost per click, CPC ($)</span></label>
+        <input type="number" id="in_cpc" name="cpc" value="0.95" min="0.01" step="0.05" inputmode="decimal">
+      </div>
+          <div class="field">
+        <label for="in_cvr"><span>Landing page conversion rate (%)</span><span class="hint">click to customer</span></label>
+        <input type="number" id="in_cvr" name="cvr" value="2.6" min="0" step="0.1" inputmode="decimal">
+      </div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Customer value and margin</legend>
+        <div class="field">
+        <label for="in_aov"><span id="aovLabel">Average order / customer value ($)</span></label>
+        <input type="number" id="in_aov" name="aov" value="72" min="0" step="1" inputmode="decimal">
+      </div>
+        <div class="two">
+          <div class="field">
+        <label for="in_margin"><span>Gross margin (%)</span><span class="hint">after COGS</span></label>
+        <input type="number" id="in_margin" name="margin" value="55" min="0" step="1" inputmode="decimal">
+      </div>
+          <div class="field">
+        <label for="in_ltv"><span>Repeat purchase / LTV multiplier</span><span class="hint">1 = buys once</span></label>
+        <input type="number" id="in_ltv" name="ltv" value="1.5" min="0" step="0.1" inputmode="decimal">
+      </div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Fees and goals (optional)</legend>
+        <div class="two">
+          <div class="field">
+        <label for="in_fee"><span>Fixed agency / creative fee ($ per month)</span></label>
+        <input type="number" id="in_fee" name="fee" value="500" min="0" step="50" inputmode="decimal">
+      </div>
+          <div class="field">
+        <label for="in_profit"><span>Desired net profit margin (% of revenue)</span></label>
+        <input type="number" id="in_profit" name="profit" value="10" min="0" step="1" inputmode="decimal">
+      </div>
+        </div>
+      </fieldset>
+      <div class="toolbar">
+        <button type="button" class="btn btn-primary" id="exportCsvBtn">Download CSV</button>
+        <button type="button" class="btn btn-ghost" id="shareBtn">Copy shareable link</button>
+        <span class="status" id="shareStatus" role="status" aria-live="polite"></span>
+        <span class="status" id="csvStatus" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+
+    <section class="card" aria-labelledby="resultsTitle">
+      <h2 id="resultsTitle">Live profit and ROAS forecast</h2>
+      <p class="sub">Monthly figures, using lifetime customer value.</p>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="label">Projected revenue</div><div class="value" id="k_revenue">$0</div><div class="foot">First-order only: <span id="k_firstRevenue">$0</span></div></div>
+        <div class="kpi hero-kpi"><div class="label">Net ad profit</div><div class="value pos" id="k_profit">$0</div><div class="foot">After COGS, ad spend and fees</div></div>
+        <div class="kpi"><div class="label">Projected ROAS</div><div class="value" id="k_roas">0.00x</div><div class="foot">Revenue / ad spend</div></div>
+        <div class="kpi"><div class="label">Break-even ROAS</div><div class="value" id="k_beRoas">0.00x</div><div class="foot">Covers COGS, spend and fees</div></div>
+        <div class="kpi"><div class="label">Target ROAS</div><div class="value" id="k_targetRoas">0.00x</div><div class="foot">For your desired profit margin</div></div>
+        <div class="kpi"><div class="label">CAC</div><div class="value" id="k_cac">$0</div><div class="foot">Media only: <span id="k_mediaCac">$0</span></div></div>
+        <div class="kpi"><div class="label">LTV:CAC ratio</div><div class="value" id="k_ltvcac">0.00x</div><div class="foot">Lifetime value / CAC</div></div>
+        <div class="kpi"><div class="label">Monthly clicks</div><div class="value" id="k_clicks">0</div><div class="foot">Ad spend / CPC</div></div>
+        <div class="kpi"><div class="label">New customers / month</div><div class="value" id="k_customers">0</div><div class="foot">Clicks x conversion rate</div></div>
+        <div class="kpi"><div class="label">Contribution margin / customer</div><div class="value" id="k_contribution">$0</div><div class="foot">LTV x margin minus CAC</div></div>
+        <div class="kpi"><div class="label">MER</div><div class="value" id="k_mer">0.00x</div><div class="foot">Revenue / (ad spend + fees)</div></div>
+      </div>
+      <div class="verdict warn" id="verdict" role="status" aria-live="polite"></div>
+    </section>
+  </div>
+</main>
+<section class="block" id="sensitivity">
+  <div class="wrap">
+    <h2>Sensitivity and budget scaling</h2>
+    <p class="lead">See how net profit and ROAS respond when your conversion rate or cost per click moves, and what happens when you scale the budget to half, double, or triple its current size.</p>
+    <div class="seg" role="group" aria-label="Sensitivity variable">
+      <button type="button" data-sens="cvr" class="active" aria-pressed="true">Conversion rate shifts</button>
+      <button type="button" data-sens="cpc" aria-pressed="false">CPC shifts</button>
+      <button type="button" data-sens="budget" aria-pressed="false">Budget scaling (0.5x to 3x)</button>
+    </div>
+    <div class="sens-grid">
+      <div class="card table-scroll">
+        <table id="sensTable">
+          <thead><tr><th id="sensHead">Conversion rate</th><th>Customers</th><th>Revenue</th><th>Net profit</th><th>ROAS</th><th>CAC</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="note">Scenarios hold every other input constant. Real auctions can raise CPC as budgets grow, so treat large scaling tiers as an upper bound.</p>
+      </div>
+      <div class="card chart-card">
+        <svg id="sensChart" role="img" aria-label="Chart of net ad profit bars and ROAS line across scenarios"></svg>
+        <div class="legend"><span><i style="background:#14b8a6"></i>Net ad profit (left axis)</span><span><i class="line" style="background:#d97706"></i>ROAS (right axis)</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="block" id="formulas">
+  <div class="wrap">
+    <h2>ROAS, CAC, MER and LTV:CAC formulas explained</h2>
+    <p class="lead">Every result in the calculator comes from the formulas below. Clicks equal ad spend divided by CPC, and new customers equal clicks multiplied by the conversion rate.</p>
+    <div class="formula-grid">
+      <article class="formula"><h3>Return on ad spend (ROAS)</h3><code>ROAS = Revenue attributed to ads / Ad spend</code><p>ROAS tells you how many dollars of revenue come back for each dollar paid to the ad platform. This calculator uses lifetime revenue from the customers acquired that month, so repeat purchases are included through the LTV multiplier. First-order ROAS is shown in the CSV export if you want the stricter view.</p></article><article class="formula"><h3>Break-even ROAS</h3><code>Break-even ROAS = (Ad spend + Fixed fees) / (Ad spend x Gross margin)</code><p>Break-even ROAS is the lowest ROAS at which a campaign neither makes nor loses money after cost of goods and fixed marketing costs. With no fixed fees it simplifies to 1 / gross margin, so a 50% margin needs a 2.0x ROAS and a 25% margin needs 4.0x.</p></article><article class="formula"><h3>Customer acquisition cost (CAC)</h3><code>CAC = (Ad spend + Fixed fees) / New customers</code><p>CAC is the full cost of winning one new customer. Counting agency retainers, creative production, and software alongside media spend gives a blended CAC that is more honest than platform-only numbers. The media-only CAC is listed separately under the CAC tile.</p></article><article class="formula"><h3>Marketing efficiency ratio (MER)</h3><code>MER = Total revenue / Total marketing cost</code><p>MER compares all revenue, from every channel, with all marketing spend. When the only revenue in the model comes from paid ads and the only cost is ad spend, MER and ROAS are the same number. Once fees are added, MER here equals revenue divided by ad spend plus fees.</p></article><article class="formula"><h3>LTV to CAC ratio</h3><code>LTV:CAC = (Average order value x LTV multiplier) / CAC</code><p>LTV:CAC shows how much lifetime gross value a customer brings relative to what it cost to acquire them. Many operators treat 3:1 on a gross-profit basis as healthy, but the right threshold depends on payback period and cash flow.</p></article><article class="formula"><h3>Target ROAS for a desired profit margin</h3><code>Target ROAS = (Ad spend + Fixed fees) / (Ad spend x (Gross margin - Desired net profit margin))</code><p>Break-even is rarely the goal. Set the net profit margin you want to keep from revenue, and the target ROAS shows what the campaign must return to hit it. If the desired profit margin is equal to or higher than the gross margin, no ROAS can reach it.</p></article><article class="formula"><h3>Net ad profit</h3><code>Net ad profit = Lifetime revenue x Gross margin - Ad spend - Fixed fees</code><p>Net ad profit is what remains after product or delivery costs, media spend, and fixed marketing fees. It is the number that tells a founder whether scaling the budget adds cash or burns it.</p></article><article class="formula"><h3>Contribution margin per customer</h3><code>Contribution per customer = Customer lifetime value x Gross margin - CAC</code><p>This is the profit left from one acquired customer after covering both the cost of delivering the product and the cost of acquiring them.</p></article>
+    </div>
+  </div>
+</section>
+<section class="block" id="faq">
+  <div class="wrap">
+    <h2>Frequently asked questions</h2>
+    <p class="lead">Short answers on ROAS, break-even points, CAC, and how to read the forecast.</p>
+    <details><summary>What is a good ROAS?</summary><p>A good ROAS is any ROAS above your break-even ROAS, which depends on your gross margin. A business with a 70% margin breaks even near 1.4x, while a business with a 25% margin needs 4.0x. Compare your projected ROAS with the break-even and target ROAS shown in the results panel instead of using a single industry rule of thumb.</p></details><details><summary>How do I calculate break-even ROAS?</summary><p>Divide 1 by your gross margin as a decimal. If you also pay fixed agency, creative, or software fees, use (ad spend + fixed fees) / (ad spend x gross margin). For example, $5,000 in ad spend, $500 in fees, and a 60% margin give a break-even ROAS of 5,500 / 3,000 = 1.83x.</p></details><details><summary>How is CAC different from cost per lead?</summary><p>Cost per lead divides spend by the number of leads. CAC divides spend by the number of paying customers. If only one in five leads becomes a customer, CAC is five times the cost per lead. Enter the click-to-customer conversion rate to get CAC directly.</p></details><details><summary>What is the difference between ROAS and MER?</summary><p>ROAS usually measures revenue attributed to a specific ad or campaign against that campaign&#x27;s spend. MER, the marketing efficiency ratio, measures total revenue against total marketing spend across all channels. MER is useful when attribution is messy, for example after privacy changes on mobile.</p></details><details><summary>What does the LTV multiplier do?</summary><p>The LTV multiplier converts first-order value into lifetime value. A multiplier of 1 means customers buy once. A multiplier of 2 means the average customer spends twice their first order over their lifetime. Revenue, ROAS, and LTV:CAC in the results use the lifetime value.</p></details><details><summary>Are the industry presets real benchmarks?</summary><p>No. The presets are illustrative starting baselines with rounded example values, included so you can see how the calculator behaves for different business models. Replace every field with figures from your own ad account, store, or CRM for a forecast you can rely on.</p></details><details><summary>Can I share a forecast with my team?</summary><p>Yes. The Copy shareable link button creates a URL that stores your current inputs in the query string. Anyone who opens it sees the same forecast, and the Download CSV button exports inputs, results, and all sensitivity scenarios.</p></details><details><summary>Is this calculator free?</summary><p>Yes. It runs entirely in your browser, needs no account, and does not send your inputs to a server.</p></details>
+  </div>
+</section>
+<section class="block" id="industries">
+  <div class="wrap">
+    <h2>Industry starting baselines</h2>
+    <p class="lead">Each industry page opens the calculator pre-filled with illustrative example inputs for that business model. They are starting points, not measured benchmarks, so replace them with your own numbers.</p>
+    <div class="ind-grid">
+      <a class="ind" href="/benchmarks/ecommerce/"><strong>E-Commerce &amp; DTC</strong><span>Open the pre-filled calculator</span></a><a class="ind" href="/benchmarks/real-estate/"><strong>Real Estate &amp; Mortgage</strong><span>Open the pre-filled calculator</span></a><a class="ind" href="/benchmarks/legal/"><strong>Legal Services</strong><span>Open the pre-filled calculator</span></a><a class="ind" href="/benchmarks/saas/"><strong>B2B SaaS &amp; Tech</strong><span>Open the pre-filled calculator</span></a><a class="ind" href="/benchmarks/finance/"><strong>Finance &amp; Insurance</strong><span>Open the pre-filled calculator</span></a><a class="ind" href="/benchmarks/local-services/"><strong>Local Home Services</strong><span>Open the pre-filled calculator</span></a><a class="ind" href="/benchmarks/healthcare/"><strong>Healthcare &amp; Dental</strong><span>Open the pre-filled calculator</span></a><a class="ind" href="/benchmarks/education/"><strong>Education &amp; Courses</strong><span>Open the pre-filled calculator</span></a>
+    </div>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="wrap cols">
+    <div><strong style="color:#fff">AdScale</strong><br>Free ROAS, CAC and ad-spend profit calculator. Results are planning estimates based on the inputs you provide.</div>
+    <div><a href="/benchmarks/ecommerce/">E-Commerce</a> · <a href="/benchmarks/real-estate/">Real Estate</a> · <a href="/benchmarks/legal/">Legal</a> · <a href="/benchmarks/saas/">B2B SaaS</a> · <a href="/benchmarks/finance/">Finance</a> · <a href="/benchmarks/local-services/">Local Services</a> · <a href="/benchmarks/healthcare/">Healthcare</a> · <a href="/benchmarks/education/">Education</a></div>
+  </div>
+</footer>
+<script src="/assets/industries.js" defer></script>
+<script src="/assets/calc.js" defer></script>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>
