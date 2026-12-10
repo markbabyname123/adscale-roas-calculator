@@ -216,6 +216,7 @@
       out.push('<rect x="' + (cx - bw / 2).toFixed(1) + '" y="' + top.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(h, 1).toFixed(1) + '" rx="4" class="' + cls + '"><title>Net profit ' + money(row.netProfit) + "</title></rect>");
       // Value labels always sit above the zero line for negative bars' top edge, so they never collide with x labels.
       var ly = top - 6;
+      if (row.netProfit < 0 && row.roas !== null) ly = Math.min(ly, yR(row.roas) - 12);
       out.push('<text x="' + cx.toFixed(1) + '" y="' + ly.toFixed(1) + '" class="barlabel" text-anchor="middle">' + moneyShort(row.netProfit) + "</text>");
       out.push('<text x="' + cx.toFixed(1) + '" y="' + (H - B + 24) + '" class="axis" text-anchor="middle">' + variedLabel(mode, row) + "</text>");
       if (row.factor === 1) out.push('<text x="' + cx.toFixed(1) + '" y="' + (H - B + 42) + '" class="axis current-tag" text-anchor="middle">current</text>');
